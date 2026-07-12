@@ -1,9 +1,10 @@
 name: Plab Match Notification
 on:
   schedule:
-    - cron: '0 23 * * 6'
-    - cron: '0 6 * * 0,6'
-    - cron: '0 6 * * 1-5'
+    - cron: '0 23 * * 5'   # 금요일 UTC 23시 = 한국시간 토요일 08시
+    - cron: '0 23 * * 6'   # 토요일 UTC 23시 = 한국시간 일요일 08시
+    - cron: '0 6 * * 0,6'  # 토/일 UTC 06시 = 한국시간 15시
+    - cron: '0 6 * * 1-5'  # 평일 UTC 06시 = 한국시간 15시
   workflow_dispatch:
 jobs:
   send-notification:
